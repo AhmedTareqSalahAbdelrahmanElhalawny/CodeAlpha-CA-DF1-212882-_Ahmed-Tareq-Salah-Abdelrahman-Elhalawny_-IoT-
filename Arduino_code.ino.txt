@@ -1,0 +1,52 @@
+// ============================================
+// Vibration-Based Machine Health Monitor
+// CodeAlpha IoT Internship - CA/DF1/212882
+// ============================================
+
+const int vibrationPin = A0;
+const int greenLed = 9;
+const int redLed = 10;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(greenLed, OUTPUT);
+  pinMode(redLed, OUTPUT);
+  
+  Serial.println("========================================");
+  Serial.println("  MACHINE HEALTH MONITOR");
+  Serial.println("  CodeAlpha IoT - CA/DF1_212882");
+  Serial.println("========================================");
+  Serial.println("Vibration Level | Status");
+  Serial.println("----------------|------------------");
+}
+
+void loop() {
+  int sensorValue = analogRead(vibrationPin);
+  int vibrationPercent = map(sensorValue, 0, 1023, 0, 100);
+  
+  Serial.print(vibrationPercent);
+  Serial.print("%             | ");
+  
+  if (vibrationPercent < 70) {
+    digitalWrite(greenLed, HIGH);
+    digitalWrite(redLed, LOW);
+    Serial.println("HEALTHY");
+  } else {
+    digitalWrite(greenLed, LOW);
+    digitalWrite(redLed, HIGH);
+    Serial.println("MAINTENANCE NEEDED");
+  }
+  
+  delay(500);
+}
+
+
+This simulation shows a vibration driven predictive maintenance system built around an Arduino Uno, kind of, well you know.
+A potentiometer acts like a piezoelectric vibration sensor that in real life would be fixed to industrial equipment such as motors , pumps, or compressors.
+The Arduino grabs the analog sensor reading, converts it into a percent style scale and then checks it against a limit set at 70%.
+If it stays under that level a green LED means everything is sort of healthy.
+When the value is at or above 70% , a red LED fires as a maintenance warning, like how industrial IoT setups highlight anomalies long before something turns catastrophic.
+Meanwhile the serial monitor keeps printing continuous values so you can inspect trends over time.
+In an actual production setup those numbers would flow through MQTT to a cloud dashboard, where machine learning models are able to recognize slow degradation signals, bit by bit.
+Overall this project lays out the basic mechanism of predictive maintenance: sense, set the boundary, raise the alert, respond.
+And yeah, the same logic can stretch from one Arduino all the way to Siemens MindSphere linked sensor networks, watching entire factory floors at once.
